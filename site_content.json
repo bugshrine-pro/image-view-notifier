@@ -2,7 +2,7 @@
   "page_title": "Image View",
   "heading": "A little something to see",
   "description": "Choose the button to load the image.",
-  "notice": "When you choose Show image, this site sends the UTC time of the image request to its configured Telegram chat. It does not record your IP address or browser details.",
+  "notice": "When you choose Show image, this site emails the UTC time of the image request to bugshrine@gmail.com. No IP address or browser details are recorded.",
   "button_text": "Show image",
   "image_alt": "Green luminous symmetrical emblem"
 }
