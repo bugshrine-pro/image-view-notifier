@@ -30,8 +30,8 @@ def notify(timestamp):
     try:
         with urlopen(request, timeout=8):
             pass
-    except (URLError, TimeoutError, OSError) as error:
-        print(f"Telegram notification failed: {error}", file=sys.stderr)
+    except (URLError, TimeoutError, OSError):
+        print("Telegram notification failed; check network and bot settings.", file=sys.stderr)
 
 
 class Handler(BaseHTTPRequestHandler):
