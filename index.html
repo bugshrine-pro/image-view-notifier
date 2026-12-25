@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050807">
+  <title>Image View</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #050807; color: #e8f5ec; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 760px); text-align: center; }
+    h1 { color: #9aff78; font-size: clamp(1.8rem, 5vw, 3rem); margin: 0 0 12px; }
+    p { line-height: 1.6; }
+    #notice { margin: 24px 0; padding: 16px; border: 1px solid #315b3b; border-radius: 10px; color: #c7d9cb; }
+    button { border: 0; border-radius: 8px; background: #71e65a; color: #071009; padding: 12px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #9aff78; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    img { display: block; width: min(100%, 900px); height: auto; margin: 28px auto 0; }
+    [hidden] { display: none !important; }
+    #status { color: #ffb4a8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="heading">A little something to see</h1>
+    <p id="description">Choose the button to load the image.</p>
+    <p id="notice">When you choose Show image, this site sends the UTC time of the image request to its configured Telegram chat. It does not record your IP address or browser details.</p>
+    <button id="show-image" type="button">Show image</button>
+    <p id="status" role="status" hidden></p>
+    <img id="image" hidden alt="Green luminous symmetrical emblem">
+  </main>
+  <script>
+    const fields = {
+      page_title: (value) => { document.title = value; },
+      heading: (value) => { document.querySelector('#heading').textContent = value; },
+      description: (value) => { document.querySelector('#description').textContent = value; },
+      notice: (value) => { document.querySelector('#notice').textContent = value; },
+      button_text: (value) => { document.querySelector('#show-image').textContent = value; },
+      image_alt: (value) => { document.querySelector('#image').alt = value; }
+    };
+    fetch('/site_content.json', { cache: 'no-store' })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Content request failed: ${response.status}`);
+        return response.json();
+      })
+      .then((content) => {
+        for (const [key, setValue] of Object.entries(fields)) {
+          if (typeof content[key] === 'string') setValue(content[key]);
+        }
+      })
+      .catch((error) => {
+        console.error('Could not load editable page text.', error);
+      });
+    document.querySelector('#show-image').addEventListener('click', () => {
+      const image = document.querySelector('#image');
+      const status = document.querySelector('#status');
+      image.onload = () => { image.hidden = false; status.hidden = true; };
+      image.onerror = () => {
+        status.textContent = 'The image could not be loaded. Check that image.jpg is present.';
+        status.hidden = false;
+      };
+      image.src = `/image.jpg?request=${Date.now()}`;
+    });
+  </script>
+</body>
+</html>
