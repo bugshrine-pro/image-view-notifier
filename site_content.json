@@ -2,7 +2,7 @@
   "page_title": "Image View",
   "heading": "A little something to see",
   "description": "Choose the button to load the image.",
-  "notice": "When you choose Show image, this site emails the UTC time of the image request to bugshrine@gmail.com. No IP address or browser details are recorded.",
-  "button_text": "Show image",
-  "image_alt": "Green luminous symmetrical emblem"
+  "notice": "When you select the button, this app emails the UTC time of the image request to {recipient}. The image loads only after the email is sent.",
+  "button_text": "I understand — show image",
+  "image_alt": "Image supplied by the page owner"
 }
